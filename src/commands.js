@@ -53,7 +53,7 @@ export async function runCommand(i,client){
   return i.reply({content:"**Server Start-Up Vote**\nWould you join if the server started now?",components:[row]});
  }
  
-if (n === "ticket-panel") {
+ if (n === "ticket-panel") {
   const embed = new EmbedBuilder()
     .setColor(0xADD8E6)
     .setTitle("LARPO | Support Centre")
