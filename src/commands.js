@@ -52,10 +52,61 @@ export async function runCommand(i,client){
   const row=new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId("ssu_yes").setLabel("I would join").setStyle(ButtonStyle.Success),new ButtonBuilder().setCustomId("ssu_no").setLabel("Not now").setStyle(ButtonStyle.Secondary));
   return i.reply({content:"**Server Start-Up Vote**\nWould you join if the server started now?",components:[row]});
  }
- if(n==="ticket-panel"){
-  const row=new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId("ticket_create").setLabel("Create ticket").setStyle(ButtonStyle.Primary));
-  return i.reply({content:"**LARPO Support**\nClick below to request staff assistance.",components:[row]});
- }
+ 
+if (n === "ticket-panel") {
+  const embed = new EmbedBuilder()
+    .setColor(0xADD8E6)
+    .setTitle("LARPO | Support Centre")
+    .setDescription(
+      "Welcome to the **LARPO Support Centre**.\n\n" +
+      "Our team is here to assist you. Please select the department that best matches your enquiry. " +
+      "Providing accurate information will help us direct your request to the right team.\n\n" +
+      "🛟 **GENERAL SUPPORT**\n" +
+      "For general questions, technical difficulties, player assistance, or help regarding the server.\n\n" +
+      "⚖️ **INTERNAL AFFAIRS**\n" +
+      "For confidential staff reports, misconduct concerns, or complaints involving members of staff.\n\n" +
+      "🤝 **PARTNERSHIPS**\n" +
+      "For partnership enquiries, alliance proposals, and community collaboration opportunities.\n\n" +
+      "🏛️ **MANAGEMENT SUPPORT**\n" +
+      "For administrative concerns, escalated matters, or enquiries that require management attention.\n\n" +
+      "━━━━━━━━━━━━━━━━━━━━\n" +
+      "*Please select the appropriate category below to proceed.*"
+    )
+    .setFooter({ text: "LARPO • Official Support Department" })
+    .setTimestamp();
+
+  const row1 = new ActionRowBuilder().addComponents(
+    new ButtonBuilder()
+      .setCustomId("ticket_general")
+      .setLabel("General Support")
+      .setEmoji("🛟")
+      .setStyle(ButtonStyle.Primary),
+
+    new ButtonBuilder()
+      .setCustomId("ticket_ia")
+      .setLabel("Internal Affairs")
+      .setEmoji("⚖️")
+      .setStyle(ButtonStyle.Secondary)
+  );
+
+  const row2 = new ActionRowBuilder().addComponents(
+    new ButtonBuilder()
+      .setCustomId("ticket_partnership")
+      .setLabel("Partnerships")
+      .setEmoji("🤝")
+      .setStyle(ButtonStyle.Success),
+
+    new ButtonBuilder()
+      .setCustomId("ticket_management")
+      .setLabel("Management Support")
+      .setEmoji("🏛️")
+      .setStyle(ButtonStyle.Secondary)
+  );
+
+  return i.reply({
+    embeds: [embed],
+    components: [row1, row2]
+  });
 }
 export async function runButton(i){
  if(i.customId==="ssu_yes"||i.customId==="ssu_no") return i.reply({content:i.customId==="ssu_yes"?"Vote recorded: I would join.":"Vote recorded: Not now.",ephemeral:true});
